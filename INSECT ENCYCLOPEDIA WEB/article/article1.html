@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Discovery - Insect Encyclopedia</title>
+    <style>
+        :root {
+            --green: #3d7a45;
+            --green-dark: #285934;
+            --ink: #243128;
+            --muted: #6f7a72;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f1;
+            color: var(--ink);
+        }
+
+        /* Fixed sidebar navigation */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            padding: 28px 20px;
+            background: var(--green-dark);
+            color: white;
+            z-index: 20;
+            transition: transform 0.25s ease;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #a8c99a;
+            color: var(--green-dark);
+            font-size: 22px;
+        }
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+        .brand span {
+            display: block;
+            margin-top: 2px;
+            color: #ceddc9;
+            font-size: 12px;
+        }
+        .nav {
+            display: grid;
+            gap: 6px;
+            margin-top: 24px;
+        }
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #edf5ea;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(2px);
+        }
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+        }
+        .sidebar-footer {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 24px;
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.12);
+            color: #dbe8d7;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        main {
+            min-height: 100vh;
+            margin-left: 260px;
+            padding: 34px 42px 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+        }
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 38px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 28px rgba(47, 73, 53, 0.08);
+        }
+        article img {
+            width: 100%;
+            max-height: 390px;
+            display: block;
+            margin: 22px 0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        article h2 {
+            margin: 0 0 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+        }
+        article p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .overlay { display: none; }
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+            .menu-button { display: block; }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: rgba(20, 35, 24, 0.38);
+            }
+            .overlay.visible { display: block; }
+        }
+        @media (max-width: 600px) {
+            main { padding: 18px 16px 36px; }
+            .topbar h1 { font-size: 24px; }
+            article { padding: 24px 20px; }
+            article h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed navigation sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Encyclopedia name and logo -->
+        <div class="brand">
+            <div class="brand-mark"><img src="../images and video/images.jpg" alt="Insectopia Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+            <div>
+                <strong>InsecTopia</strong>
+                <span>Insect Encyclopedia</span>
+            </div>
+        </div>
+        <!-- Sidebar navigation links -->
+        <nav class="nav" aria-label="Main navigation">
+            <a href="../index.html"><span class="nav-icon">⌂</span>Home</a>
+            <a href="discover.html"><span class="nav-icon">◉</span>Discover Insects</a>
+            <a href="order.html"><span class="nav-icon">≡</span>Every Order of Insects</a>
+        </nav>
+        <!-- Sidebar footer message -->
+        <div class="sidebar-footer">Explore the small world around us.</div>
+    </aside>
+    <!-- Mobile sidebar overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <div class="topbar">
+            <h1>InsecTopia</h1>
+            <button class="menu-button" id="menuButton" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        </div>
+
+        <article>
+            <div class="eyebrow">Insect discovery</div>
+            <h2>The Amazing Tarantula</h2>
+            <img src="../images and video/4.jpg" alt="A colorful insect">
+            <p>
+                Few creatures inspire as much fascination—and unnecessary fear—as the tarantula. Belonging to the family Theraphosidae, these large, fuzzy arachnids encompass more than 1,000 known species distributed across warm regions of North and South America, Africa, Asia, Australia, and southern Europe. Rather than being insects, tarantulas are arachnids with eight walking legs, two main body segments—a fused head and thorax called the cephalothorax and an abdomen—and two front feelers called pedipalps. While some dwarf species grow to less than two inches long, giants like the South American Goliath birdeater can achieve a leg span of nearly 12 inches, making them the heaviest spiders on Earth.
+            </p>
+            <p>
+                Unlike many garden spiders, tarantulas do not spin aerial webs to snare passing insects. Instead, they are patient, nocturnal ambush hunters that rely on stealth and extraordinary sensitivity. Although a tarantula typically has eight eyes, its eyesight is relatively poor. To navigate and hunt in the dark, it depends on thousands of microscopic sensory hairs covering its body and legs that detect the faintest ground vibrations or air currents made by nearby movement. Many species construct silk-lined burrows underground—extending tripwires of silk around the entrance to alert them when a cricket, beetle, or small lizard walks past—while arboreal species build silk retreats high in forest canopies.
+            </p>
+            <p>Despite their intimidating reputation in movies, tarantulas are generally shy creatures that prefer to avoid confrontation. When cornered by a predator, they first try to look intimidating by rearing up on their hind legs and baring their fangs. Tarantulas native to the Americas possess an extra line of defense: specialized barbed bristles on their abdomens called urticating setae. By rapidly rubbing their back legs against their abdomen, they launch a cloud of these irritating hairs toward an attacker. Although tarantulas do carry venom, the bite of most species is no more dangerous to humans than a bee sting, with zero confirmed human fatalities ever recorded from a tarantula bite. </p>
+            <p>Another remarkable feature of tarantula biology is how they grow and how long they survive. Because their rigid exoskeleton does not stretch, tarantulas must periodically shed their outer skin in a process known as molting. During a molt, a tarantula flips onto its back, splits open its old shell, and emerges larger and freshly colored—even regenerating lost legs over successive molts.
+            This slow, steady growth contributes to an astonishing lifespan compared to other invertebrates.
+            While male tarantulas typically live around five to ten years, female tarantulas continue molting into adulthood and can live for 20 to 30 years in the wild or captivity.</p>
+            <p>In the natural world, tarantulas play an essential ecological role as both predators and prey.
+ By consuming massive quantities of insects and small pests, they help keep local ecosystems balanced, while simultaneously serving as an important food source for birds, reptiles, coatis, and specialized spider-hunting wasps.
+ Beyond their place in nature, scientists actively study tarantula venom peptides to develop new pain medications and agricultural insecticides. Far from being monsters to fear, tarantulas are ancient, resilient arachnids worthy of respect and conservation.</p>
+        </article>
+    </main>
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.getElementById("overlay");
+
+        function setSidebar(open) {
+            sidebar.classList.toggle("open", open);
+            overlay.classList.toggle("visible", open);
+            menuButton.setAttribute("aria-expanded", String(open));
+        }
+
+        menuButton.addEventListener("click", () => setSidebar(!sidebar.classList.contains("open")));
+        overlay.addEventListener("click", () => setSidebar(false));
+    </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Discovery - Insect Encyclopedia</title>
+    <style>
+        :root {
+            --green: #3d7a45;
+            --green-dark: #285934;
+            --ink: #243128;
+            --muted: #6f7a72;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f1;
+            color: var(--ink);
+        }
+        [data-theme="light"] {
+              --color-bg: #ffffff;
+             --color-fg: #000000;
+        }   
+
+        [data-theme="dark"] {
+            --color-bg: #000000;
+            --color-fg: #ffffff;
+        }   
+
+        /* Fixed sidebar navigation */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            padding: 28px 20px;
+            background: var(--green-dark);
+            color: white;
+            z-index: 20;
+            transition: transform 0.25s ease;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #a8c99a;
+            color: var(--green-dark);
+            font-size: 22px;
+        }
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+        .brand span {
+            display: block;
+            margin-top: 2px;
+            color: #ceddc9;
+            font-size: 12px;
+        }
+        .nav {
+            display: grid;
+            gap: 6px;
+            margin-top: 24px;
+        }
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #edf5ea;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(2px);
+        }
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+        }
+        .sidebar-footer {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 24px;
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.12);
+            color: #dbe8d7;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        main {
+            min-height: 100vh;
+            margin-left: 260px;
+            padding: 34px 42px 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+        }
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 38px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 28px rgba(47, 73, 53, 0.08);
+        }
+        article img {
+            width: 100%;
+            max-height: 390px;
+            display: block;
+            margin: 22px 0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        article h2 {
+            margin: 0 0 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+        }
+        article p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .overlay { display: none; }
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+            .menu-button { display: block; }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: rgba(20, 35, 24, 0.38);
+            }
+            .overlay.visible { display: block; }
+        }
+        @media (max-width: 600px) {
+            main { padding: 18px 16px 36px; }
+            .topbar h1 { font-size: 24px; }
+            article { padding: 24px 20px; }
+            article h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed navigation sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Encyclopedia name and logo -->
+        <div class="brand">
+            <div class="brand-mark"><img src="../images and video/images.jpg" alt="Insectopia Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+            <div>
+                <strong>InsecTopia</strong>
+                <span>Insect Encyclopedia</span>
+            </div>
+        </div>
+        <!-- Sidebar navigation links -->
+        <nav class="nav" aria-label="Main navigation">
+            <a href="../index.html"><span class="nav-icon">⌂</span>Home</a>
+            <a href="discover.html"><span class="nav-icon">◉</span>Discover Insects</a>
+            <a href="order.html"><span class="nav-icon">≡</span>Every Order of Insects</a>
+        </nav>
+        <!-- Sidebar footer message -->
+        <div class="sidebar-footer">Explore the small world around us.</div>
+    </aside>
+    <!-- Mobile sidebar overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <div class="topbar">
+            <h1>
+                InsecTopia
+            </h1>
+            <button class="menu-button" id="menuButton" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        </div>
+
+        <article>
+            <div class="eyebrow">Insect discovery</div>
+            <h2>Beetles; The Most Diverse Group of Insects</h2>
+            <img src="../images and video/90b2b4ae19224add8be021c4701a5357_8.webp" alt="A colorful insect">
+        <p>
+            When scientists talk about biodiversity on Earth, one group of animals stands far above the rest: beetles. Belonging to the order Coleoptera, beetles account for roughly 400,000 described species—making up about 40 percent of all known insects and nearly a quarter of every known animal species on the planet. From microscopic featherwing beetles smaller than the tip of a needle to palm-sized giants like the Titan beetle of South America, their sheer variety of shapes, sizes, and metallic colors is unmatched in the animal kingdom.
+        </p>  
+        <p>  
+            The secret behind the evolutionary success of beetles lies in a single, brilliant anatomical adaptation: their hardened front wings, known as elytra. Unlike flies or butterflies whose delicate wings remain exposed at all times, a beetle folds its fragile hind flying wings neatly underneath these tough protective covers whenever it lands. This built-in armor shields beetles from predators, physical damage, and drying out, allowing them to squeeze safely beneath tree bark, burrow deep into soil, and survive in harsh environments where softer insects cannot.
+        </p>
+        <p>
+            Because of this protective body plan, beetles have conquered virtually every habitat on Earth except the open oceans and the frozen polar ice caps. You can find diving beetles swimming in freshwater ponds by trapping air bubbles beneath their shells, desert darkling beetles harvesting morning fog on their backs in arid sand dunes, and bioluminescent fireflies lighting up summer forests at night. Their diets are equally varied: some species munch on leaves and wood, others hunt aphids and caterpillars in gardens, and many act as nature's cleanup crew by breaking down fallen logs, dead animals, and dung.
+        </p>
+        <p>
+            Every beetle progresses through a complete four-stage life cycle consisting of egg, larva, pupa, and adult. During the larval stage—often called grubs or mealworms—beetles dedicate nearly all their energy to eating and growing, shedding their skin several times before entering a resting pupal stage. Inside the pupa, the insect's body completely reorganizes itself, transforming a soft, crawling larva into an armored, winged adult ready to disperse and reproduce. This separation of life stages prevents young beetles from competing with adults for the exact same food sources, giving the entire group another major survival advantage.
+        </p>
+        <p>
+            In human ecosystems, beetles play a double role as both vital allies and occasional agricultural challenges. Predatory ladybugs and ground beetles protect farms and gardens naturally by devouring crop-damaging pests without chemical pesticides, while dung beetles recycle nutrients into pasture soil and improve soil aeration. At the same time, species like the Colorado potato beetle or bark beetles can damage crops and forests when their populations surge out of control, making beetles a major focus of both conservation and agricultural science.
+        </p>
+        <p>
+            From jewel-like scarabs revered in ancient cultures to modern biomimicry studies inspired by water-collecting desert beetles, these armored insects continue to amaze researchers and nature lovers alike. Their combination of protective armor, adaptable diets, and complete metamorphosis turned a single ancestral lineage into hundreds of thousands of specialized species. Studying beetles reveals just how endlessly creative evolution can be when a winning biological design meets millions of years of adaptation.
+        </p>
+        </article>
+    </main>
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.getElementById("overlay");
+
+        function setSidebar(open) {
+            sidebar.classList.toggle("open", open);
+            overlay.classList.toggle("visible", open);
+            menuButton.setAttribute("aria-expanded", String(open));
+        }
+
+        menuButton.addEventListener("click", () => setSidebar(!sidebar.classList.contains("open")));
+        overlay.addEventListener("click", () => setSidebar(false));
+    </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Discovery - Insect Encyclopedia</title>
+    <style>
+        :root {
+            --green: #3d7a45;
+            --green-dark: #285934;
+            --ink: #243128;
+            --muted: #6f7a72;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f1;
+            color: var(--ink);
+        }
+
+        /* Fixed sidebar navigation */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            padding: 28px 20px;
+            background: var(--green-dark);
+            color: white;
+            z-index: 20;
+            transition: transform 0.25s ease;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #a8c99a;
+            color: var(--green-dark);
+            font-size: 22px;
+        }
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+        .brand span {
+            display: block;
+            margin-top: 2px;
+            color: #ceddc9;
+            font-size: 12px;
+        }
+        .nav {
+            display: grid;
+            gap: 6px;
+            margin-top: 24px;
+        }
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #edf5ea;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(2px);
+        }
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+        }
+        .sidebar-footer {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 24px;
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.12);
+            color: #dbe8d7;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        main {
+            min-height: 100vh;
+            margin-left: 260px;
+            padding: 34px 42px 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+        }
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 38px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 28px rgba(47, 73, 53, 0.08);
+        }
+        article img {
+            width: 100%;
+            max-height: 390px;
+            display: block;
+            margin: 22px 0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        article h2 {
+            margin: 0 0 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+        }
+        article p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .overlay { display: none; }
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+            .menu-button { display: block; }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: rgba(20, 35, 24, 0.38);
+            }
+            .overlay.visible { display: block; }
+        }
+        @media (max-width: 600px) {
+            main { padding: 18px 16px 36px; }
+            .topbar h1 { font-size: 24px; }
+            article { padding: 24px 20px; }
+            article h2 { font-size: 30px; }
+        }
+        .square{
+            width: 350px;
+            height: 150px;
+            border-radius: 10px;
+            min-height: 150px;
+            padding: 16px;
+            background-color: #dfd8d8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        .contain{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .order{
+            color: inherit;         
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Fixed navigation sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Encyclopedia name and logo -->
+        <div class="brand">
+            <div class="brand-mark"><img src="../images and video/images.jpg" alt="Insectopia Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+            <div>
+                <strong>InsecTopia</strong>
+                <span>Insect Encyclopedia</span>
+            </div>
+        </div>
+        <!-- Sidebar navigation links -->
+        <nav class="nav" aria-label="Main navigation">
+            <a href="../index.html"><span class="nav-icon">⌂</span>Home</a>
+            <a href="discover.html"><span class="nav-icon">◉</span>Discover Insects</a>
+            <a class="active" href="order.html"><span class="nav-icon">≡</span>Every Order of Insects</a>
+        </nav>
+        <!-- Sidebar footer message -->
+        <div class="sidebar-footer">Explore the small world around us.</div>
+    </aside>
+    <!-- Mobile sidebar overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <div class="topbar">
+            <h1>InsecTopia</h1>
+            <button class="menu-button" id="menuButton" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        </div>
+
+        <article>
+            <div class="eyebrow">Insect discovery</div>
+            <h2>Exploring Insect Orders</h2>
+            <img src="../images and video/image-asset.webp" alt="A katydid from the order Orthophera">
+
+            <p>
+                Insects are grouped into roughly 30 distinct taxonomic orders—from heavily armored beetles (Coleoptera) and scale-winged butterflies (Lepidoptera) to social ants and bees (Hymenoptera) and aerial dragonflies (Odonata). Each order represents a unique evolutionary blueprint, defined by shared traits like wing structure, mouthpart design, and metamorphosis type.
+            </p>
+            <p>
+                Understanding insect orders reveals how a single six-legged body plan branched into over a million specialized species. Whether an insect chews leaves with strong mandibles, sips nectar through a coiled proboscis, or folds hardened front wings like protective armor, its order tells the story of how it survives and adapts to its habitat.
+            </p>
+            <p>
+                These groups also help scientists and learners spot patterns across ecology and life cycles. Some orders go through complete metamorphosis—changing from larva to pupa to adult—while others develop gradually through nymph stages, and many play vital roles as pollinators, decomposers, or predators that keep food webs running.
+            </p>
+            <p>
+                Ready to dive deeper into the branches of the insect family tree? Select any insect order button below to explore its defining characteristics, famous species, and role in nature.
+            </p>
+            
+
+            <div class="contain">
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Beetle">
+                    <div class="square">
+                        <h3>Order 1: Coleoptera</h3>
+                        <p>Beetles</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Lepidoptera">
+                    <div class="square">
+                        <h3>Order 2: Lepidoptera</h3>
+                        <p>Butterflies and Moths</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Hymenoptera">
+                    <div class="square">
+                        <h3>Order 3: Hymenoptera</h3>
+                        <p>Ants, Bees, and Wasps</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Diptera">
+                    <div class="square">
+                        <h3>Order 4: Diptera</h3>
+                        <p>Flies and Mosquitoes</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Odonata">
+                    <div class="square">
+                        <h3>Order 5: Odonata</h3>
+                        <p>Dragonflies and Damselflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Orthoptera">
+                    <div class="square">
+                        <h3>Order 6: Orthoptera</h3>
+                        <p>Grasshoppers, Crickets, and Katydids</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Blattodea">
+                    <div class="square">
+                        <h3>Order 7: Blattodea</h3>
+                        <p>Cockroaches and Termites</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Phasmatodea">
+                    <div class="square">
+                        <h3>Order 8: Phasmatodea</h3>
+                        <p>Stick and Leaf Insects</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Thysanoptera">
+                    <div class="square">
+                        <h3>Order 9: Thysanoptera</h3>
+                        <p>Thrips</p>
+                    </div>  
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Neuroptera">
+                    <div class="square">
+                        <h3>Order 10: Neuroptera</h3>
+                        <p>Lacewings and Antlions</p>
+                    </div>
+                </a>    
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Phthiraptera">
+                    <div class="square">
+                        <h3>Order 11: Phthiraptera</h3>
+                        <p>Lice</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Siphonaptera">
+                    <div class="square">
+                        <h3>Order 12: Siphonaptera</h3>
+                        <p>Fleas</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Trichoptera">
+                    <div class="square">
+                        <h3>Order 13: Trichoptera</h3>
+                        <p>Caddisflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Mantodea">
+                    <div class="square">
+                        <h3>Order 14: Mantodea</h3>
+                        <p>Mantises</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Embioptera">
+                    <div class="square">
+                        <h3>Order 15: Embioptera</h3>
+                        <p>Webspinners</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Zygentoma">
+                    <div class="square">
+                        <h3>Order 16: Zygentoma</h3>
+                        <p>Silverfish</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Hemiptera">
+                    <div class="square">
+                        <h3>Order 17: Hemiptera</h3>
+                        <p>True Bugs, Cicadas, and Aphids</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Dermaptera">
+                    <div class="square">
+                        <h3>Order 18: Dermaptera</h3>
+                        <p>Earwigs</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Ephemeroptera">
+                    <div class="square">
+                        <h3>Order 19: Ephemeroptera</h3>
+                        <p>Mayflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Plecoptera">
+                    <div class="square">
+                        <h3>Order 20: Plecoptera</h3>
+                        <p>Stoneflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Mecoptera">
+                    <div class="square">
+                        <h3>Order 21: Mecoptera</h3>
+                        <p>Scorpionflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Megaloptera">
+                    <div class="square">
+                        <h3>Order 22: Megaloptera</h3>
+                        <p>Alderflies, Dobsonflies, and Fishflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Strepsiptera">
+                    <div class="square">
+                        <h3>Order 23: Strepsiptera</h3>
+                        <p>Twisted-winged Parasites</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Raphidioptera">
+                    <div class="square">
+                        <h3>Order 24: Raphidioptera</h3>
+                        <p>Snakeflies</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Psocodea">
+                    <div class="square">
+                        <h3>Order 25: Psocodea</h3>
+                        <p>Booklice, Barklice, and relatives</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Archaeognatha">
+                    <div class="square">
+                        <h3>Order 26: Archaeognatha</h3>
+                        <p>Jumping Bristletails</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Grylloblattodea">
+                    <div class="square">
+                        <h3>Order 27: Grylloblattodea</h3>
+                        <p>Ice Crawlers</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Mantophasmatodea">
+                    <div class="square">
+                        <h3>Order 28: Mantophasmatodea</h3>
+                        <p>Gladiators / Heelwalkers</p>
+                    </div>
+                </a>
+                <a class="order" target="_blank" href="https://en.wikipedia.org/wiki/Zoraptera">
+                    <div class="square">
+                        <h3>Order 29: Zoraptera</h3>
+                        <p>Angel Insects</p>
+                    </div>  
+                </a>
+
+            </div>
+        </article>
+    </main>
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.getElementById("overlay");
+
+        function setSidebar(open) {
+            sidebar.classList.toggle("open", open);
+            overlay.classList.toggle("visible", open);
+            menuButton.setAttribute("aria-expanded", String(open));
+        }
+
+        menuButton.addEventListener("click", () => setSidebar(!sidebar.classList.contains("open")));
+        overlay.addEventListener("click", () => setSidebar(false));
+    </script>
+</body>
+</html>

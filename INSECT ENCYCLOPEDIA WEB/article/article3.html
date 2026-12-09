@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Discovery - Insect Encyclopedia</title>
+    <style>
+        :root {
+            --green: #3d7a45;
+            --green-dark: #285934;
+            --ink: #243128;
+            --muted: #6f7a72;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f1;
+            color: var(--ink);
+        }
+
+        /* Fixed sidebar navigation */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            padding: 28px 20px;
+            background: var(--green-dark);
+            color: white;
+            z-index: 20;
+            transition: transform 0.25s ease;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #a8c99a;
+            color: var(--green-dark);
+            font-size: 22px;
+        }
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+        .brand span {
+            display: block;
+            margin-top: 2px;
+            color: #ceddc9;
+            font-size: 12px;
+        }
+        .nav {
+            display: grid;
+            gap: 6px;
+            margin-top: 24px;
+        }
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #edf5ea;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(2px);
+        }
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+        }
+        .sidebar-footer {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 24px;
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.12);
+            color: #dbe8d7;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        main {
+            min-height: 100vh;
+            margin-left: 260px;
+            padding: 34px 42px 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+        }
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 38px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 28px rgba(47, 73, 53, 0.08);
+        }
+        article img {
+            width: 100%;
+            max-height: 390px;
+            display: block;
+            margin: 22px 0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        article h2 {
+            margin: 0 0 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+        }
+        article p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .overlay { display: none; }
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+            .menu-button { display: block; }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: rgba(20, 35, 24, 0.38);
+            }
+            .overlay.visible { display: block; }
+        }
+        @media (max-width: 600px) {
+            main { padding: 18px 16px 36px; }
+            .topbar h1 { font-size: 24px; }
+            article { padding: 24px 20px; }
+            article h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed navigation sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Encyclopedia name and logo -->
+        <div class="brand">
+            <div class="brand-mark"><img src="../images and video/images.jpg" alt="InsecTopia Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+            <div>
+                <strong>InsecTopia</strong>
+                <span>Insect Encyclopedia</span>
+            </div>
+        </div>
+        <!-- Sidebar navigation links -->
+        <nav class="nav" aria-label="Main navigation">
+            <a href="../index.html"><span class="nav-icon">⌂</span>Home</a>
+            <a href="discover.html"><span class="nav-icon">◉</span>Discover Insects</a>
+            <a href="order.html"><span class="nav-icon">≡</span>Every Order of Insects</a>
+        </nav>
+        <!-- Sidebar footer message -->
+        <div class="sidebar-footer">Explore the small world around us.</div>
+    </aside>
+    <!-- Mobile sidebar overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <div class="topbar">
+            <h1>InsecTopia</h1>
+            <button class="menu-button" id="menuButton" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        </div>
+
+        <article>
+            <div class="eyebrow">Insect discovery</div>
+            <h2>A closer look at insects</h2>
+            <img src="../images and video/butterflies.jpg" alt="A colorful insect">
+            <p>
+                At first glance, butterflies seem like fragile ornaments drifting lazily through sunny gardens. Yet behind their delicate, pattern-rich wings lies one of nature's most indispensable environmental heroes.
+ Belonging to the insect order Lepidoptera—a name derived from Greek words meaning "scaly wings"—roughly 18,000 to 20,000 species of butterflies inhabit every continent on Earth except Antarctica. Covered in thousands of microscopic overlapping scales that refract light into brilliant blues, oranges, and iridescent patterns, butterflies do far more than decorate landscapes; they actively sustain the ecosystems that keep our planet alive.
+            </p>
+            <p>
+                The greatest superpower of the butterfly is pollination.
+ As adult butterflies flutter from blossom to blossom sipping sweet nectar through a coiled, straw-like tongue called a proboscis, pollen grains cling to their long, slender legs and scaly bodies.
+ When they land on the next flower, they transfer that pollen, fertilizing wildflowers, fruit trees, and vital food crops.
+ Because butterflies travel wide distances during the day—and migrating species like the Monarch journey thousands of miles across continents—they carry pollen between isolated plant populations, boosting plant genetic diversity and helping forests and meadows resist disease.
+            </p>
+            <p>
+                Before taking flight as winged pollinators, butterflies undergo one of biology's most dramatic transformations: complete metamorphosis. Emerging from tiny eggs laid on specific host plants, hungry caterpillars spend weeks munching leaves and shedding their skin as they grow.
+ Once full-grown, each caterpillar forms a protective chrysalis, inside which its body completely dissolves and rebuilds itself into an adult butterfly. This two-part life strategy keeps ecosystems balanced—caterpillars help prune and cycle nutrients through host plants, while adults shift to a liquid nectar diet that fuels flower reproduction.
+            </p>
+            <p>
+                Butterflies also serve as a cornerstone of the terrestrial food web.
+ At every stage of their lives—from eggs and caterpillars to pupae and adults—they provide a critical, nutrient-rich food source for songbirds, bats, frogs, lizards, spiders, and small mammals.
+ During spring nesting season, many bird species rely almost entirely on plump caterpillars to feed their growing chicks. Without healthy butterfly and caterpillar populations, entire chains of wildlife higher up the food pyramid would rapidly collapse.
+            </p>
+            <p>
+                In addition to feeding wildlife and pollinating plants, butterflies act as nature's early-warning system.
+ Because butterflies are cold-blooded, short-lived, and closely tied to specific native host plants, their populations react almost immediately to pesticide use, habitat loss, pollution, and shifting temperatures.
+ Ecologists treat butterflies as vital bioindicators: when diverse butterfly species thrive in a meadow or forest, scientists know the broader ecosystem is healthy, whereas a sudden drop in butterfly numbers warns of hidden environmental trouble.
+            </p>
+            <p>
+                Protecting these winged heroes does not require massive conservation budgets—even small actions make a real difference.
+ Planting native nectar flowers and caterpillar host plants, avoiding harsh chemical garden pesticides, and preserving wild green corridors allow butterflies to flourish right in our own neighborhoods.
+ By safeguarding butterflies, we protect the pollination networks, food chains, and biodiversity that every living creature—including humans—depends on to survive.
+            </p>
+        </article>
+    </main>
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.getElementById("overlay");
+
+        function setSidebar(open) {
+            sidebar.classList.toggle("open", open);
+            overlay.classList.toggle("visible", open);
+            menuButton.setAttribute("aria-expanded", String(open));
+        }
+
+        menuButton.addEventListener("click", () => setSidebar(!sidebar.classList.contains("open")));
+        overlay.addEventListener("click", () => setSidebar(false));
+    </script>
+</body>
+</html>

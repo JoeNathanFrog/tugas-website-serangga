@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Discovery - Insect Encyclopedia</title>
+    <style>
+        :root {
+            --green: #3d7a45;
+            --green-dark: #285934;
+            --ink: #243128;
+            --muted: #6f7a72;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f1;
+            color: var(--ink);
+        }
+
+        /* Fixed sidebar navigation */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            padding: 28px 20px;
+            background: var(--green-dark);
+            color: white;
+            z-index: 20;
+            transition: transform 0.25s ease;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #a8c99a;
+            color: var(--green-dark);
+            font-size: 22px;
+        }
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+        .brand span {
+            display: block;
+            margin-top: 2px;
+            color: #ceddc9;
+            font-size: 12px;
+        }
+        .nav {
+            display: grid;
+            gap: 6px;
+            margin-top: 24px;
+        }
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #edf5ea;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(2px);
+        }
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+        }
+        .sidebar-footer {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 24px;
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.12);
+            color: #dbe8d7;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        main {
+            min-height: 100vh;
+            margin-left: 260px;
+            padding: 34px 42px 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+        }
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 38px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 28px rgba(47, 73, 53, 0.08);
+        }
+        article img {
+            width: 100%;
+            max-height: 390px;
+            display: block;
+            margin: 22px 0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        article h2 {
+            margin: 0 0 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+        }
+        article p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .overlay { display: none; }
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+            .menu-button { display: block; }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: rgba(20, 35, 24, 0.38);
+            }
+            .overlay.visible { display: block; }
+        }
+        @media (max-width: 600px) {
+            main { padding: 18px 16px 36px; }
+            .topbar h1 { font-size: 24px; }
+            article { padding: 24px 20px; }
+            article h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed navigation sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Encyclopedia name and logo -->
+        <div class="brand">
+            <div>
+                <div class="brand-mark"><img src="../images and video/images.jpg" alt="InsecTopia Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                <strong>InsecTopia</strong>
+                <span>Insect Encyclopedia</span>
+            </div>
+        </div>
+        <!-- Sidebar navigation links -->
+        <nav class="nav" aria-label="Main navigation">
+            <a href="../index.html"><span class="nav-icon">⌂</span>Home</a>
+            <a class="active" href="discover.html"><span class="nav-icon">◉</span>Discover Insects</a>
+            <a href="order.html"><span class="nav-icon">≡</span>Every Order of Insects</a>
+        </nav>
+        <!-- Sidebar footer message -->
+        <div class="sidebar-footer">Explore the small world around us.</div>
+    </aside>
+    <!-- Mobile sidebar overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <div class="topbar">
+            <h1>InsecTopia</h1>
+            <button class="menu-button" id="menuButton" aria-label="Open sidebar" aria-expanded="false">☰</button>
+        </div>
+
+        <article>
+            <div class="eyebrow">Insect discovery</div>
+            <h2>A closer look at insects</h2>
+            <p>
+              Insects are the true architects of life on Earth, quietly powering the ecosystems that every plant, animal, and human depends on. Making up more than half of all known living species on the planet, these six-legged marvels have mastered almost every environment—from scorching deserts and tropical rainforest canopies to freshwater ponds and frozen mountain peaks. Equipped with protective exoskeletons, compound eyes, and the ability to fly—an adaptation insects evolved millions of years before birds or bats—they represent one of nature's greatest evolutionary success stories.
+            </p>
+            <p>
+            <p>Beyond their incredible diversity, insects perform indispensable work behind the scenes every single day. Bees, butterflies, beetles, and flies pollinate the vast majority of flowering plants and food crops, while ants, termites, and scarab beetles aerate soil and recycle dead organic matter into rich nutrients. Even predators like dragonflies, praying mantises, and ladybugs keep ecosystems balanced by naturally controlling pest populations, proving that the smallest creatures often carry the biggest ecological responsibilities.
+            </p>
+<p>With over a million described species—and millions more still waiting to be discovered—there is always a surprising new insect fact waiting just around the corner. Whether it is a beetle that sprays boiling chemicals in self-defense, a moth disguised as a dry leaf, or an ant colony operating like a single superorganism, the insect world never runs out of wonders. Ready to meet a random six-legged marvel? Click the button below to jump straight to a random Wikipedia article about insects and see what species you discover next!
+            </p>
+            <button onclick="openRandomInsect()"  style="padding: 50px 250px; font-size: 40px; background-color: var(--green); color: white; border: none; border-radius: 6px; cursor: pointer;">Explore a Random Insect</button>
+
+            <script>
+                async function openRandomInsect() {
+             const url = "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Insects&cmtype=page&cmlimit=50&format=json&origin=*";
+             const response = await fetch(url);
+             const data = await response.json();
+              const pages = data.query.categorymembers;
+             const randomPage = pages[Math.floor(Math.random() * pages.length)];
+             window.open("https://en.wikipedia.org/?curid=" + randomPage.pageid, "_blank");
+             }
+            </script>
+        </article>
+    </main>
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.getElementById("overlay");
+
+        function setSidebar(open) {
+            sidebar.classList.toggle("open", open);
+            overlay.classList.toggle("visible", open);
+            menuButton.setAttribute("aria-expanded", String(open));
+        }
+
+        menuButton.addEventListener("click", () => setSidebar(!sidebar.classList.contains("open")));
+        overlay.addEventListener("click", () => setSidebar(false));
+    </script>
+</body>
+</html>
